@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectName>mod_ptp</ProjectName>
+    <ProjectGuid>{E947D9A2-47A9-48BD-B72F-45E483DC39A6}</ProjectGuid>
+    <RootNamespace>mod_ptp</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="..\..\..\..\w32\module_debug.props" Condition="'$(Configuration)'=='Debug'" />
+    <Import Project="..\..\..\..\w32\module_release.props" Condition="'$(Configuration)'=='Release'" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile><LanguageStandard_C>stdc11</LanguageStandard_C><PrecompiledHeader>NotUsing</PrecompiledHeader><DisableSpecificWarnings>4100;4996;%(DisableSpecificWarnings)</DisableSpecificWarnings></ClCompile>
+    <Link><AdditionalDependencies>advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
+  </ItemDefinitionGroup>
+  <ItemGroup><ClCompile Include="mod_ptp.c" /><ClCompile Include="ptp_management.c" /></ItemGroup>
+  <ItemGroup><ClInclude Include="ptp_management.h" /></ItemGroup>
+  <ItemGroup><None Include="conf\ptp.conf.xml" /><None Include="Makefile.am" /><None Include="README.md" /><None Include="test_ptp_management.c" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\libs\win32\apr\libapr.2017.vcxproj"><Project>{f6c55d93-b927-4483-bb69-15aef3dd2dff}</Project><ReferenceOutputAssembly>false</ReferenceOutputAssembly></ProjectReference>
+    <ProjectReference Include="..\..\..\..\w32\Library\FreeSwitchCore.2017.vcxproj"><Project>{202d7a4e-760d-4d0e-afa1-d7459ced30ff}</Project><ReferenceOutputAssembly>false</ReferenceOutputAssembly></ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

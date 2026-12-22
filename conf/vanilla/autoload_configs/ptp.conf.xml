@@ -1,0 +1,11 @@
+<configuration name="ptp.conf" description="Read-only PTP monitoring">
+  <settings>
+    <param name="poll-interval-seconds" value="5"/>
+    <!-- Linux only: ptp4l's read-only management socket; no SET commands are sent. -->
+    <param name="socket-path" value="/var/run/ptp4lro"/>
+    <param name="domain" value="0"/>
+    <param name="transport-specific" value="0"/>
+    <param name="port-number" value="1"/>
+    <param name="query-timeout-ms" value="200"/>
+  </settings>
+</configuration>

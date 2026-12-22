@@ -622,6 +622,9 @@ fi
 
 AC_SUBST(PA_LIBS)
 
+PKG_CHECK_MODULES([PORTAUDIO], [portaudio-2.0], [have_portaudio=yes], [have_portaudio=no])
+AM_CONDITIONAL([HAVE_PORTAUDIO], [test "${have_portaudio}" = "yes"])
+
 AM_CONDITIONAL([WANT_DEBUG],[test "${enable_debug}" = "yes"])
 
 AC_ARG_ENABLE(core-odbc-support,
@@ -2091,6 +2094,7 @@ AC_CONFIG_FILES([Makefile
 		src/mod/applications/mod_nibblebill/Makefile
 		src/mod/applications/mod_osp/Makefile
 		src/mod/applications/mod_prefix/Makefile
+		src/mod/applications/mod_ptp/Makefile
 		src/mod/applications/mod_random/Makefile
 		src/mod/applications/mod_redis/Makefile
 		src/mod/applications/mod_skel/Makefile
@@ -2129,7 +2133,10 @@ AC_CONFIG_FILES([Makefile
 		src/mod/directories/mod_ldap/Makefile
 		src/mod/endpoints/mod_alsa/Makefile
 		src/mod/endpoints/mod_h323/Makefile
+		src/mod/endpoints/mod_ivcore/Makefile
 		src/mod/endpoints/mod_loopback/Makefile
+		src/mod/endpoints/mod_aes67/Makefile
+		src/mod/endpoints/mod_portaudio/Makefile
 		src/mod/endpoints/mod_opal/Makefile
 		src/mod/endpoints/mod_reference/Makefile
 		src/mod/endpoints/mod_rtmp/Makefile

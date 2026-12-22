@@ -30,6 +30,9 @@
     <!-- Directory Interfaces -->
     <!-- <load module="mod_ldap"/> -->
 
+    <!-- PTP monitor: enable before mod_aes67 when using AES67. -->
+    <!-- <load module="mod_ptp"/> -->
+
     <!-- Endpoints -->
     <!-- <load module="mod_dingaling"/> -->
     <!-- <load module="mod_alsa"/> -->

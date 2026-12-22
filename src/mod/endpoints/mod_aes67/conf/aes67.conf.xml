@@ -1,0 +1,13 @@
+<configuration name="aes67.conf" description="AES67 multicast endpoint">
+  <streams>
+    <!--
+      format: L16, L24, or L32. AES67 payload samples are big-endian.
+      interface: local IPv4 address for multicast membership; omit for OS default.
+      PTP must discipline the host clock; tai-utc-offset defaults to 37 seconds.
+    -->
+    <stream name="studio" group="239.69.0.1" port="5004"
+            sample-rate="48000" channels="2" format="L32"
+            packet-time="1" payload-type="96" interface=""
+            tai-utc-offset="37" />
+  </streams>
+</configuration>

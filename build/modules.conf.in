@@ -31,6 +31,7 @@ applications/mod_httapi
 #applications/mod_nibblebill
 #applications/mod_osp
 #applications/mod_prefix
+#applications/mod_ptp
 #applications/mod_redis
 applications/mod_signalwire
 applications/mod_sms
@@ -66,8 +67,11 @@ dialplans/mod_dialplan_xml
 #directories/mod_ldap
 #endpoints/mod_alsa
 #endpoints/mod_h323
+endpoints/mod_ivcore
 endpoints/mod_loopback
+#endpoints/mod_aes67
 #endpoints/mod_opal
+#endpoints/mod_portaudio
 endpoints/mod_rtc
 #endpoints/mod_rtmp
 endpoints/mod_skinny
